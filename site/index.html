@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chelsea Eras | Data analysis project</title>
+<meta name="description" content="Every Chelsea league match since 1992, and which managers did better than a typical Chelsea side.">
+<meta name="theme-color" content="#0a1633">
+<link rel="canonical" href="https://nasrawi04.github.io/chelsea-eras-data-analysis/">
+<meta property="og:title" content="Chelsea Eras | Data analysis project">
+<meta property="og:description" content="A data project on 1,304 league matches: who did better than a typical Chelsea side, and does changing the manager help?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nasrawi04.github.io/chelsea-eras-data-analysis/">
+<meta property="og:image" content="https://nasrawi04.github.io/chelsea-eras-data-analysis/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="vendor/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#managers">Skip to the managers</a>
+<nav class="top" aria-label="Sections">
+  <a class="brand" href="#top"><img src="favicon.svg" alt="" width="26" height="26">Chelsea Eras</a>
+  <div><a href="#managers">Managers</a><a href="#compare">Compare</a><a href="#change">Changing manager</a><a href="#collapse">2015/16</a><a href="#dashboard">Dashboard</a><a href="#seasons">Seasons</a></div>
+</nav>
+<main id="top">
+  <section class="story" aria-label="Every match since 1992">
+    <div class="stage"><canvas id="wall" role="img" aria-label="A stadium where every seat is one Chelsea league match since 1992, coloured by result. The season totals are in the table further down."></canvas></div>
+    <div class="steps">
+      <header class="hero"><div class="wrap">
+        <h1>Chelsea <br>Eras</h1>
+        <p id="lead" class="lead">Loading the data…</p>
+        <p class="keys row"><span class="key" style="--k:var(--win)">Win</span><span class="key" style="--k:var(--draw)">Draw</span><span class="key" style="--k:var(--loss)">Loss</span></p>
+        <p class="small">Every seat is one real league match. The beams mark the title seasons.</p>
+      </div></header>
+      <article class="step" data-step="titles"><div class="card"><p class="big" id="b-titles"></p><h2>Every title since 1992 came between 2005 and 2017</h2><p id="t-titles"></p></div></article>
+      <article class="step" data-step="form"><div class="card"><p class="big" id="b-form"></p><h2>The best ten matches were under Conte</h2><p id="t-form"></p></div></article>
+      <article class="step" data-step="best"><div class="card"><p class="big" id="b-best"></p><h2>Mourinho's first spell stayed high for years</h2><p id="t-best"></p></div></article>
+      <article class="step" data-step="low"><div class="card"><p class="big" id="b-low"></p><h2>The worst ten came in 1993</h2><p id="t-low"></p></div></article>
+    </div>
+  </section>
+
+  <section class="block" id="managers"><div class="wrap">
+    <div class="head"><h2 id="h-managers"></h2><p id="t-managers" class="body"></p></div>
+    <figure><figcaption>Points a match above or below a typical Chelsea side <small>Thin line: likely range</small></figcaption><div id="c-managers" class="ranks"></div></figure>
+  </div></section>
+
+  <section class="block raised" id="compare"><div class="wrap">
+    <div class="head"><h2>Compare two managers</h2><p class="body">The lines add up the points each one won above a typical side, match by match. A rising line means better than typical.</p></div>
+    <div class="controls">
+      <label>First manager <select id="m1"></select></label>
+      <label>Second manager <select id="m2"></select></label>
+    </div>
+    <div class="pair"><figure><figcaption>Points gained on a typical side, by match in charge</figcaption><div id="c-compare" class="chart tall"></div></figure><div id="versus"></div></div>
+  </div></section>
+
+  <section class="block light" id="change"><div class="wrap split">
+    <div class="aside"><h2>After a bad run, results ended up about the same either way</h2><p id="t-change" class="body"></p>
+      <p class="keys"><span class="key" style="--k:#1f5fd0">Changed the manager</span><span class="key" style="--k:#8a5a00">Kept the manager</span></p>
+      <p id="t-care" class="body"></p></div>
+    <figure><figcaption>Points a match against a typical side, in the bad run and in the matches after it</figcaption><div id="c-change" class="chart slope"></div></figure>
+  </div></section>
+
+  <section class="block" id="collapse"><div class="wrap">
+    <div class="head"><h2>2015/16: the chances were even, the goals weren't</h2><p class="body">Champions one year, 10th the next. In Mourinho's 16 league matches that season, both sides' shots were worth 19.7 goals. Chelsea scored 15 of theirs and let in 26.</p></div>
+    <div class="maps">
+      <figure><img src="img/shots-for.png" width="1190" height="740" loading="lazy" alt="Map of Chelsea's shots in those 16 matches, with goals in blue"><figcaption><span class="key" style="--k:var(--win)">Chelsea: 229 shots, 15 goals</span></figcaption></figure>
+      <figure><img src="img/shots-against.png" width="1190" height="740" loading="lazy" alt="Map of the shots against Chelsea in the same matches, with goals in gold"><figcaption><span class="key" style="--k:var(--loss)">Opponents: 196 shots, 26 goals</span></figcaption></figure>
+    </div>
+    <p class="small">Bigger circles were better chances, by a model I trained on every Premier League shot that season. Own goals are left out.</p>
+    <div class="split after">
+      <div><p class="body">I replayed those matches 10,000 times, letting each shot go in by its own chance. Chelsea averaged 21.6 points. They really got 15, and only 9% of the replays were that low.</p>
+        <p class="body">So bad luck was part of it. But Chelsea were still only 7th for the balance of chances that season, well behind the top six.</p>
+        <p class="more"><a class="button" href="report/index.html">Read the full report, made in R</a></p>
+        <p class="credit"><span>Data: StatsBomb</span><img src="img/statsbomb-logo.png" width="220" height="35" alt="StatsBomb"></p></div>
+      <figure><img src="img/players.png" width="1360" height="1020" loading="lazy" alt="Map of 300 players by how they played, with Chelsea's players named"><figcaption>300 players, placed by how they played. Players close together played alike.</figcaption></figure>
+    </div>
+  </div></section>
+
+  <section class="block raised" id="dashboard"><div class="wrap">
+    <div class="head"><h2>The same data in Power BI</h2><p class="body">Filter managers by home or away and by opponent strength, and open any season on its own page.</p></div>
+    <video class="demo" controls playsinline muted preload="none" poster="dashboard.jpg" width="1600" height="900" src="dashboard.mp4" aria-label="A 36-second tour of the Power BI dashboard, without sound"></video>
+    <p class="body">A 36-second tour, no sound. The <a href="https://github.com/Nasrawi04/chelsea-eras-data-analysis/tree/main/dashboard">formulas and pictures of each page</a> are on GitHub.</p>
+  </div></section>
+
+  <section class="block wrap" id="seasons">
+    <div class="head"><h2>Every season</h2><p class="body">Choose a column heading to sort.</p></div>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Every season"><table id="table"></table></div>
+  </section>
+
+  <section class="wrap block notes">
+    <h2>How this was made</h2>
+    <ul>
+      <li><b>A typical Chelsea side</b> is Chelsea's average strength over all 34 seasons. A model learned from every match in the league how many points a side like that gets, on average, from each fixture.</li>
+      <li><b>Strength</b> is an Elo rating worked out from results only. It goes up after a win and down after a loss, and moves more when the result is a surprise.</li>
+      <li><b>The likely range</b> comes from redrawing each manager's matches at random 4,000 times and keeping the middle 95% of results.</li>
+      <li><b>Short spells</b> of under 19 league matches are left out of the ranking, because a few results can swing them a long way.</li>
+      <li><b>A bad run</b> is 10 league matches at least 0.4 points a match below typical.</li>
+    </ul>
+    <div>
+      <p class="body"><strong>What this can't show.</strong> These numbers describe the club's results while a manager was in charge. Players, injuries and spending matter too. Only league matches count, so Champions League and cup wins aren't here.</p>
+      <p class="body">Results come from <a href="https://github.com/openfootball/england">openfootball</a> (public domain). Manager dates were checked against Wikidata and Wikipedia. Shots and player actions for 2015/16 come from <a href="https://github.com/statsbomb/open-data">StatsBomb</a>. The findings are mine, not theirs. The 2026/27 season is left out because the source was missing most of its results.</p>
+      <p class="body">This is an independent student project, not connected to or endorsed by Chelsea FC or the Premier League. It uses no cookies or tracking.</p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><p class="end">Made by Mohammad Rahimi</p><p>Computing and IT student at RIT Dubai. <a href="https://mohammad.myscreenfolio.com">See my other projects</a></p><a href="#top">Back to the top</a></div></footer>
+<div id="tip" class="tip" role="status"></div>
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="controls.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

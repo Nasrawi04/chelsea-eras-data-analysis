@@ -1,0 +1,16 @@
+relationship 7c7903e3-ff38-54f4-988a-a1d6226f3457
+	fromColumn: fact_matches.spell
+	toColumn: dim_manager.spell
+
+relationship 1d01bc40-876e-5627-96e6-144415638b70
+	fromColumn: fact_matches.season_id
+	toColumn: dim_season.season_id
+
+relationship 7e2c45cf-53d3-5989-b711-390f95158398
+	fromColumn: fact_matches.opponent_id
+	toColumn: dim_opponent.opponent_id
+
+relationship fe507c46-c9a2-5564-94df-ddca1343d0f4
+	fromColumn: fact_matches.match_date
+	toColumn: dim_date.date
+

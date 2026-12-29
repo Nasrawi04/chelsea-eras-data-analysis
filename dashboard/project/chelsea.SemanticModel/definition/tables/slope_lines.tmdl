@@ -1,0 +1,54 @@
+table slope_lines
+	isHidden
+	lineageTag: fa94f921-c7f1-54b6-a830-26926788a940
+
+	column line
+		dataType: string
+		lineageTag: 8160fea2-4c3c-5f7a-b7f1-f32f4f88db5a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [line]
+		sortByColumn: line_order
+
+	column line_order
+		dataType: int64
+		isHidden
+		lineageTag: af8e177d-849e-57d1-ac8c-e6d6da7f83e8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [line_order]
+
+	column point
+		dataType: string
+		lineageTag: b43e084d-fc5c-5f13-bcfb-888e0a165cc3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [point]
+		sortByColumn: point_order
+
+	column point_order
+		dataType: int64
+		isHidden
+		lineageTag: 8f0daa88-d939-524b-8796-c7f9aeec08b6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [point_order]
+
+	column group
+		dataType: string
+		lineageTag: 04619046-f15c-5521-9240-1680213f9347
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [group]
+
+	column level
+		dataType: double
+		lineageTag: 6ac8d68f-f261-5f50-ae5f-eb55a9c65346
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [level]
+
+	partition slope_lines = calculated
+		mode: import
+		source = UNION ( SELECTCOLUMNS ( bad_runs, "line", bad_runs[season] & " " & bad_runs[manager] & ", run " & bad_runs[run_id], "line_order", bad_runs[run_id], "point", "Bad run", "point_order", 1, "group", bad_runs[what_happened], "level", bad_runs[adj_before] ), SELECTCOLUMNS ( bad_runs, "line", bad_runs[season] & " " & bad_runs[manager] & ", run " & bad_runs[run_id], "line_order", bad_runs[run_id], "point", "Matches after", "point_order", 2, "group", bad_runs[what_happened], "level", bad_runs[adj_after] ), ROW ( "line", "Kept manager", "line_order", 98, "point", "Bad run", "point_order", 1, "group", "Kept manager", "level", CALCULATE ( [Level before], bad_runs[what_happened] = "Kept manager" ) ), ROW ( "line", "Kept manager", "line_order", 98, "point", "Matches after", "point_order", 2, "group", "Kept manager", "level", CALCULATE ( [Level after], bad_runs[what_happened] = "Kept manager" ) ), ROW ( "line", "Changed manager", "line_order", 99, "point", "Bad run", "point_order", 1, "group", "Changed manager", "level", CALCULATE ( [Level before], bad_runs[what_happened] = "Changed manager" ) ), ROW ( "line", "Changed manager", "line_order", 99, "point", "Matches after", "point_order", 2, "group", "Changed manager", "level", CALCULATE ( [Level after], bad_runs[what_happened] = "Changed manager" ) ) )
+

@@ -1,0 +1,29 @@
+{
+  "name": "Chelsea Eras",
+  "dataColors": ["#5B9BFF", "#F2C14E", "#6F83A8", "#E9EEF9", "#A9B8D6"],
+  "background": "#122449",
+  "foreground": "#EEF3FC",
+  "tableAccent": "#5B9BFF",
+  "good": "#5B9BFF",
+  "neutral": "#6F83A8",
+  "bad": "#F2C14E",
+  "maximum": "#5B9BFF",
+  "center": "#33456C",
+  "minimum": "#F2C14E",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 13, "color": "#EEF3FC" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#A9B8D6" },
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#EEF3FC" }
+  },
+  "visualStyles": {
+    "*": { "*": {
+      "background": [{ "show": true, "color": { "solid": { "color": "#122449" } }, "transparency": 0 }],
+      "border": [{ "show": true, "color": { "solid": { "color": "#2C4373" } }, "radius": 10 }],
+      "dropShadow": [{ "show": false }]
+    } },
+    "page": { "*": {
+      "background": [{ "color": { "solid": { "color": "#0A1633" } }, "transparency": 0 }],
+      "outspace": [{ "color": { "solid": { "color": "#0A1633" } }, "transparency": 0 }]
+    } }
+  }
+}

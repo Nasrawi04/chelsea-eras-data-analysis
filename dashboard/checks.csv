@@ -1,0 +1,38 @@
+﻿check,expected,power_bi,match
+All matches,1304.0,1304.0,yes
+All points,2366.0,2366.0,yes
+"Points per match, all seasons",1.8144,1.8144,yes
+"Typical points per match, all",1.7595,1.7595,yes
+"Win rate, all",0.5222,0.5222,yes
+"Clean sheet rate, all",0.3842,0.3842,yes
+League titles,5.0,5.0,yes
+Points 2004-05,95.0,95.0,yes
+Goals against per match 2004-05,0.3947,0.3947,yes
+Position 1993-94,14.0,14.0,yes
+Points per match 2025-26,1.3684,1.3684,yes
+Home points per match,2.046,2.046,yes
+Points per match against strong sides,1.2414,1.2414,yes
+Points per match against Arsenal,1.1765,1.1765,yes
+José Mourinho (1): matches,120.0,120.0,yes
+José Mourinho (1): above typical,0.547,0.547,yes
+José Mourinho (2): matches,92.0,92.0,yes
+José Mourinho (2): above typical,0.228,0.228,yes
+Antonio Conte: matches,76.0,76.0,yes
+Antonio Conte: above typical,0.364,0.3641,yes
+Thomas Tuchel: matches,63.0,63.0,yes
+Thomas Tuchel: above typical,0.127,0.1272,yes
+Graham Potter: matches,22.0,22.0,yes
+Graham Potter: above typical,-0.549,-0.5492,yes
+Frank Lampard (1): matches,57.0,57.0,yes
+Frank Lampard (1): above typical,-0.128,-0.1284,yes
+Enzo Maresca: matches,57.0,57.0,yes
+Enzo Maresca: above typical,-0.068,-0.068,yes
+Spells with enough matches,21.0,21.0,yes
+Rolling 10 above typical at match 500,0.6561,0.6561,yes
+Running points 2016-17 at match 20,49.0,49.0,yes
+Changed manager: runs,5.0,5.0,yes
+Changed manager: before,-0.8223,-0.8223,yes
+Changed manager: after,-0.1701,-0.1701,yes
+Kept manager: runs,12.0,12.0,yes
+Kept manager: before,-0.5922,-0.5922,yes
+Kept manager: after,-0.1826,-0.1826,yes

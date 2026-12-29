@@ -1,0 +1,52 @@
+table bad_runs
+	lineageTag: 22b7fb9f-5bf3-5419-93a6-1d3823a8eea9
+
+	column run_id
+		dataType: int64
+		formatString: 0
+		lineageTag: fd427662-a219-5f21-9cf4-c5416b099053
+		summarizeBy: none
+		sourceColumn: run_id
+
+	column season
+		dataType: string
+		lineageTag: 9d371c57-03b1-57a6-8d66-dd8ccb87168f
+		summarizeBy: none
+		sourceColumn: season
+
+	column manager
+		dataType: string
+		lineageTag: db9b25f5-9254-5fb5-b82b-4205c37c4b7b
+		summarizeBy: none
+		sourceColumn: manager
+
+	column what_happened
+		dataType: string
+		lineageTag: 6d17ba46-1bc9-5a7b-ae11-fb1845c6b69e
+		summarizeBy: none
+		sourceColumn: what_happened
+
+	column adj_before
+		dataType: double
+		formatString: 0.00
+		lineageTag: 5891fabe-a3f2-5781-876f-6a8fefaed737
+		summarizeBy: none
+		sourceColumn: adj_before
+
+	column adj_after
+		dataType: double
+		formatString: 0.00
+		lineageTag: 928da556-8dca-5d03-abe6-c4969874495e
+		summarizeBy: none
+		sourceColumn: adj_after
+
+	partition bad_runs = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\bad_runs.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"run_id", Int64.Type}, {"season", type text}, {"manager", type text}, {"what_happened", type text}, {"adj_before", type number}, {"adj_after", type number}}, "en-US")
+				in
+				    Typed
+

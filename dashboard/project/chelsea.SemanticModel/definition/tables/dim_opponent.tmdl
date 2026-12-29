@@ -1,0 +1,28 @@
+table dim_opponent
+	lineageTag: 7a0043ec-0865-52e6-b590-cbb20450da44
+
+	column opponent_id
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 28d3a1f0-b91b-53a2-9ec1-163f64d1f753
+		summarizeBy: none
+		sourceColumn: opponent_id
+
+	column opponent
+		dataType: string
+		lineageTag: b8bdcab8-a12a-5860-a838-506840b23f96
+		summarizeBy: none
+		sourceColumn: opponent
+
+	partition dim_opponent = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_opponent.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"opponent_id", Int64.Type}, {"opponent", type text}}, "en-US")
+				in
+				    Typed
+

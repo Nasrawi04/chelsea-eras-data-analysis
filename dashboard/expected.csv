@@ -1,0 +1,38 @@
+﻿check,measure,filters,expected
+All matches,Matches,none,1304.0
+All points,Points,none,2366.0
+"Points per match, all seasons",Points per match,none,1.8144
+"Typical points per match, all",Typical points per match,none,1.7595
+"Win rate, all",Win rate,none,0.5222
+"Clean sheet rate, all",Clean sheet rate,none,0.3842
+League titles,Titles,none,5.0
+Points 2004-05,Season points,season 2004-05,95.0
+Goals against per match 2004-05,Goals against per match,season 2004-05,0.3947
+Position 1993-94,League position,season 1993-94,14.0
+Points per match 2025-26,Points per match,season 2025-26,1.3684
+Home points per match,Points per match,venue Home,2.046
+Points per match against strong sides,Points per match,opp_group Strong,1.2414
+Points per match against Arsenal,Points per match,opponent Arsenal,1.1765
+José Mourinho (1): matches,Matches,label José Mourinho (1),120.0
+José Mourinho (1): above typical,Points above typical,label José Mourinho (1),0.547
+José Mourinho (2): matches,Matches,label José Mourinho (2),92.0
+José Mourinho (2): above typical,Points above typical,label José Mourinho (2),0.228
+Antonio Conte: matches,Matches,label Antonio Conte,76.0
+Antonio Conte: above typical,Points above typical,label Antonio Conte,0.364
+Thomas Tuchel: matches,Matches,label Thomas Tuchel,63.0
+Thomas Tuchel: above typical,Points above typical,label Thomas Tuchel,0.127
+Graham Potter: matches,Matches,label Graham Potter,22.0
+Graham Potter: above typical,Points above typical,label Graham Potter,-0.549
+Frank Lampard (1): matches,Matches,label Frank Lampard (1),57.0
+Frank Lampard (1): above typical,Points above typical,label Frank Lampard (1),-0.128
+Enzo Maresca: matches,Matches,label Enzo Maresca,57.0
+Enzo Maresca: above typical,Points above typical,label Enzo Maresca,-0.068
+Spells with enough matches,count of dim_manager,enough True,21.0
+Rolling 10 above typical at match 500,Rolling 10 above typical,match_id 500,0.6561
+Running points 2016-17 at match 20,Running points,"season 2016-17, match_no up to 20",49.0
+Changed manager: runs,Bad runs,what_happened Changed manager,5.0
+Changed manager: before,Level before,what_happened Changed manager,-0.8223
+Changed manager: after,Level after,what_happened Changed manager,-0.1701
+Kept manager: runs,Bad runs,what_happened Kept manager,12.0
+Kept manager: before,Level before,what_happened Kept manager,-0.5922
+Kept manager: after,Level after,what_happened Kept manager,-0.1826

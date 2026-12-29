@@ -1,0 +1,18 @@
+run_id,season,manager,what_happened,adj_before,adj_after
+1,1992-93,Ian Porterfield,Changed manager,-1.255,-0.1406
+2,2011-12,André Villas-Boas,Changed manager,-0.5471,-0.187
+3,2015-16,José Mourinho (2),Changed manager,-1.0446,0.1049
+4,2020-21,Frank Lampard (1),Changed manager,-0.6475,0.4313
+5,2022-23,Graham Potter,Changed manager,-0.6173,-1.0592
+6,1992-93,Ian Porterfield,Kept manager,-0.4004,0.3619
+7,1993-94,Glenn Hoddle,Kept manager,-0.4086,-0.9788
+8,1993-94,Glenn Hoddle,Kept manager,-0.9788,0.0173
+9,1994-95,Glenn Hoddle,Kept manager,-0.5971,-0.695
+10,1994-95,Glenn Hoddle,Kept manager,-0.695,-0.6911
+11,1999-00,Gianluca Vialli,Kept manager,-0.5526,0.1093
+12,2000-01,Claudio Ranieri,Kept manager,-0.5901,0.2283
+13,2010-11,Carlo Ancelotti,Kept manager,-0.459,-0.0064
+14,2019-20,Frank Lampard (1),Kept manager,-0.4927,-0.0069
+15,2022-23,Graham Potter,Kept manager,-0.5538,-0.5938
+16,2023-24,Mauricio Pochettino,Kept manager,-0.7123,-0.0865
+17,2024-25,Enzo Maresca,Kept manager,-0.6663,0.1506

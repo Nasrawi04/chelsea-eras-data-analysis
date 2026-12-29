@@ -1,0 +1,124 @@
+---
+title: "What went wrong in 2015/16?"
+subtitle: "Chelsea went from champions to 10th. This looks at every shot of that season."
+author: "Mohammad Rahimi"
+lang: en
+format:
+  html:
+    minimal: true
+    css: report.css
+    code-fold: true
+    code-summary: "Show the R code"
+execute:
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+knitr::opts_knit$set(root.dir = normalizePath(".."))
+```
+
+```{r}
+#| include: false
+source("r/season.R"); source("r/players.R")
+sp <- \(m, col) spells[[col]][spells$manager == m]; ex <- \(m, col) expected[[col]][expected$manager == m]
+scores <- read_csv("data/processed/xg_scores.csv", show_col_types = FALSE)
+one <- \(v) sprintf("%.1f", v); pc <- \(v) paste0(round(v * 100), "%")
+```
+
+[Back to Chelsea Eras](../index.html)
+
+**Short answer**
+
+- **The chances were even, the goals weren't.** In Mourinho's 16 matches, Chelsea's shots were worth `r one(sp("Mourinho","xg"))` goals and so were their opponents'. Chelsea scored `r sp("Mourinho","shot_goals")` from them and let in `r sp("Mourinho","shot_goals_against")`.
+- **Bad luck explains part of it, not all.** Chances like those bring about `r round(ex("Mourinho","typical"))` points on average. Chelsea got `r ex("Mourinho","real")`.
+- **They weren't a hidden title side.** Over the season Chelsea were `r league$chance_rank[league$team == "Chelsea"]`th for the balance of chances, well behind the six clubs above them.
+
+## Every shot under Mourinho
+
+Bigger circles were better chances. Coloured circles were goals.
+
+::: {.pair}
+![Chelsea's shots: `r sp("Mourinho","shots")`, with `r sp("Mourinho","shot_goals")` goals](../img/shots-for.png){fig-alt="Map of Chelsea's shots in Mourinho's 16 league matches of 2015/16, goals in blue"}
+
+![Their opponents' shots: `r sp("Mourinho","shots_against")`, with `r sp("Mourinho","shot_goals_against")` goals](../img/shots-against.png){fig-alt="Map of shots against Chelsea in the same matches, goals in gold"}
+:::
+
+## Goals against what was expected
+
+Expected goals add up the chance of every shot going in. A shot with a one in ten chance counts as 0.1.
+
+![](../img/goals-expected.png){fig-alt="Expected and real goals, scored and let in, under Mourinho and Hiddink"}
+
+Under Hiddink it swung the other way: more goals than the chances suggest, and fewer let in.
+
+I also replayed each match 10,000 times, letting every shot go in or miss by its own chance.
+
+| Manager | Real points | Average in the replays | Middle 95% of replays |
+|---|---|---|---|
+| Mourinho, 16 matches | `r ex("Mourinho","real")` | `r one(ex("Mourinho","typical"))` | `r ex("Mourinho","low")` to `r ex("Mourinho","high")` |
+| Hiddink, 21 matches | `r ex("Hiddink","real")` | `r one(ex("Hiddink","typical"))` | `r ex("Hiddink","low")` to `r ex("Hiddink","high")` |
+
+Only `r pc(ex("Mourinho","this_low"))` of the replays gave Mourinho's Chelsea 15 points or fewer. That is unlucky, but it does happen. Steve Holland's one match in between is left out.
+
+## Against the rest of the league
+
+![](../img/league.png){fig-alt="Every club's balance of chances against its points in 2015/16"}
+
+Leicester took more points than any club with a similar balance of chances. Chelsea took fewer than Manchester United and West Ham, whose chances were about as good.
+
+## Is the model any good?
+
+It is a logistic regression. It uses distance, how much of the goal the shooter could see, header or foot, defenders in the way, pressure, a first-time finish and how far the keeper was from the middle of the goal. Every shot was scored by a version of the model that had never seen that match. Penalties are left out of this test.
+
+```{r}
+#| eval: false
+full <- goal ~ log(distance) + angle + kind + in_way + pressure + first_time + keeper_away + log(distance):kind
+
+tested <- map_dfr(1:6, \(k) {
+  train <- open_play |> filter(fold != k)
+  test  <- open_play |> filter(fold == k)
+  test |> mutate(p_full = predict(glm(full, binomial, train), test, type = "response"))
+})
+```
+
+```{r}
+#| echo: false
+scores |> arrange(desc(log_loss)) |> transmute(Model = model, `Log loss (lower is better)` = sprintf("%.3f", log_loss), `Brier score (lower is better)` = sprintf("%.4f", brier)) |> knitr::kable(align = "lrr")
+```
+
+StatsBomb's own model is better than mine, as it should be: it was built by specialists. The same model written in Python gave almost identical chances for every shot.
+
+![When the model said 10%, about 10% went in](../img/calibration.png){fig-alt="The model's chances against how often shots went in, in ten groups"}
+
+## Who played like Chelsea's players?
+
+I took `r nrow(per90)` outfield players with at least 900 league minutes and compared 20 things they did per 90 minutes. PCA squeezed those into `r keep` numbers that keep `r pc(sum(share[1:keep]))` of the differences.
+
+![](../img/players.png){fig-alt="Map of players by style, with Chelsea's players named"}
+
+```{r}
+#| echo: false
+near |> filter(team == "Chelsea", rank <= 3) |> mutate(x = paste0(match, " (", recode(match_team, "Manchester City" = "Man City", "Manchester United" = "Man United", "Tottenham Hotspur" = "Tottenham", "West Ham United" = "West Ham", "Newcastle United" = "Newcastle", "Leicester City" = "Leicester", "Norwich City" = "Norwich", "Swansea City" = "Swansea", "Stoke City" = "Stoke", "AFC Bournemouth" = "Bournemouth", "West Bromwich Albion" = "West Brom"), ")")) |>
+  select(Player = player, rank, x) |> pivot_wider(names_from = rank, values_from = x) |> rename(Closest = `1`, Second = `2`, Third = `3`) |> arrange(Player) |> knitr::kable()
+```
+
+**Does it work?** The closest player has the same role `r pc(hit)` of the time. Picking at random would manage `r pc(base)`. The method never sees a player's position.
+
+I also tried k-means, which sorts players into groups. The clearest split was just two groups, mostly attackers and everyone else, and even that was a soft split (silhouette `r sprintf("%.2f", max(quality))`, where 1 is perfect).
+
+## Limits
+
+- One season only, so this can't say whether Chelsea's chances got worse than the year before.
+- The replays treat each shot as separate and leave out own goals.
+- Similar numbers don't mean equal quality. They show style, and a player's team shapes them too.
+- Expected goals ignore how good the shooter and the keeper are.
+
+::: {.credit}
+Data: StatsBomb
+
+![](../img/statsbomb-logo.png){fig-alt="StatsBomb"}
+:::
+
+The findings are mine, not StatsBomb's. This is an independent, non-commercial student project, not connected to Chelsea FC or the Premier League.

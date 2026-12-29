@@ -1,0 +1,132 @@
+table fact_matches
+	lineageTag: 91571f15-9080-5a12-be90-41ac7acec3de
+
+	column match_id
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: abefc779-1045-5f36-a5d2-de6535d35d54
+		summarizeBy: none
+		sourceColumn: match_id
+
+	column match_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: a087414d-73e2-57d7-b259-135cb7af589c
+		summarizeBy: none
+		sourceColumn: match_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column season_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 35fc5c91-efd8-5157-8c97-ebe5df72d09e
+		summarizeBy: none
+		sourceColumn: season_id
+
+	column match_no
+		dataType: int64
+		formatString: 0
+		lineageTag: 46209565-20f4-515c-b0a1-a26b03170ef8
+		summarizeBy: none
+		sourceColumn: match_no
+
+	column spell
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ccdd2b09-0b30-52bd-8270-a380e74b0de1
+		summarizeBy: none
+		sourceColumn: spell
+
+	column opponent_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8947be63-6b93-5f11-a8fd-5c1544c10c8c
+		summarizeBy: none
+		sourceColumn: opponent_id
+
+	column venue
+		dataType: string
+		lineageTag: ebc510b9-1d50-5219-b55b-c7eca62e731c
+		summarizeBy: none
+		sourceColumn: venue
+
+	column opp_group
+		dataType: string
+		lineageTag: fb503505-fd5e-5f93-af51-c74067a785b5
+		summarizeBy: none
+		sourceColumn: opp_group
+		sortByColumn: opp_order
+
+	column result
+		dataType: string
+		lineageTag: 11d4e966-b5a7-5bc1-97e3-4ff57bc7a6d3
+		summarizeBy: none
+		sourceColumn: result
+
+	column gf
+		dataType: int64
+		formatString: 0
+		lineageTag: 14faafa6-e6e4-5270-8289-68cbc7db30ec
+		summarizeBy: none
+		sourceColumn: gf
+
+	column ga
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b8acc99-3f37-50af-ad2a-be5bc5456bdf
+		summarizeBy: none
+		sourceColumn: ga
+
+	column pts
+		dataType: int64
+		formatString: 0
+		lineageTag: fe33120a-80d1-529a-a2f3-285910097138
+		summarizeBy: none
+		sourceColumn: pts
+
+	column typical_pts
+		dataType: double
+		formatString: 0.00
+		lineageTag: 41afc8fa-ba8e-516a-ba62-a5de7fd5e9d8
+		summarizeBy: none
+		sourceColumn: typical_pts
+
+	column elo
+		dataType: double
+		formatString: 0.00
+		lineageTag: 4082a018-945f-5184-bb32-280ee5dab116
+		summarizeBy: none
+		sourceColumn: elo
+
+	column opp_elo
+		dataType: double
+		formatString: 0.00
+		lineageTag: 28e941b0-0a99-5ab8-80c1-12b58d2f8aa4
+		summarizeBy: none
+		sourceColumn: opp_elo
+
+	column opp_order
+		dataType: int64
+		isHidden
+		lineageTag: e1a1fa9b-8c52-529e-895d-3a1568c8f19f
+		summarizeBy: none
+		sourceColumn: opp_order
+
+	partition fact_matches = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\fact_matches.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"match_id", Int64.Type}, {"match_date", type date}, {"season_id", Int64.Type}, {"match_no", Int64.Type}, {"spell", Int64.Type}, {"opponent_id", Int64.Type}, {"venue", type text}, {"opp_group", type text}, {"result", type text}, {"gf", Int64.Type}, {"ga", Int64.Type}, {"pts", Int64.Type}, {"typical_pts", type number}, {"elo", type number}, {"opp_elo", type number}}, "en-US"),
+				    Ordered = Table.AddColumn(Typed, "opp_order", each if [opp_group] = "Strong" then 1 else if [opp_group] = "Middle" then 2 else 3, Int64.Type)
+				in
+				    Ordered
+

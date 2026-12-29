@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table _Measures
+ref table fact_matches
+ref table dim_manager
+ref table dim_season
+ref table dim_opponent
+ref table dim_date
+ref table manager_change
+ref table bad_runs
+ref table slope_lines
+
+ref cultureInfo en-US
+

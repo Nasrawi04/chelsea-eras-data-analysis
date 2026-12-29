@@ -1,0 +1,112 @@
+table dim_manager
+	lineageTag: 3af1cceb-cb24-5e39-a1f9-dfecc3240011
+
+	column spell
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 3183b334-b3e9-5f6f-8b16-6c9a66f0c9aa
+		summarizeBy: none
+		sourceColumn: spell
+
+	column label
+		dataType: string
+		lineageTag: f3863ae3-9cce-548b-8f31-21d457bd87ab
+		summarizeBy: none
+		sourceColumn: label
+		sortByColumn: spell
+
+	column manager
+		dataType: string
+		lineageTag: da2b541e-989b-5388-8804-5f250b4ad5da
+		summarizeBy: none
+		sourceColumn: manager
+
+	column role
+		dataType: string
+		lineageTag: 18e75252-b678-575a-a8ff-0c019f9f131d
+		summarizeBy: none
+		sourceColumn: role
+
+	column start_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: d3320531-98b0-5bc2-8160-f75666945470
+		summarizeBy: none
+		sourceColumn: start_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column end_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 8d683fe4-00d3-55c5-aefe-46ce1f526899
+		summarizeBy: none
+		sourceColumn: end_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column years
+		dataType: string
+		lineageTag: c5ffefb0-b2eb-5d7d-a97b-009cd7c68e17
+		summarizeBy: none
+		sourceColumn: years
+
+	column matches
+		dataType: int64
+		formatString: 0
+		lineageTag: c95e7609-0d1a-5bc5-9524-c24b8f1ea52f
+		summarizeBy: none
+		sourceColumn: matches
+
+	column enough
+		dataType: boolean
+		lineageTag: 44c82e2d-18c5-5463-826e-f0eaf3d97d85
+		summarizeBy: none
+		sourceColumn: enough
+
+	column typical_ppg
+		dataType: double
+		formatString: 0.00
+		lineageTag: 04c72018-c077-57f8-966b-f624ece63315
+		summarizeBy: none
+		sourceColumn: typical_ppg
+
+	column above_typical
+		dataType: double
+		formatString: 0.00
+		lineageTag: fbc2af46-36f2-55df-8eb6-bd3156259c55
+		summarizeBy: none
+		sourceColumn: above_typical
+
+	column low
+		dataType: double
+		formatString: 0.00
+		lineageTag: 46a53eca-5e82-5066-ba64-73698846b2d3
+		summarizeBy: none
+		sourceColumn: low
+
+	column high
+		dataType: double
+		formatString: 0.00
+		lineageTag: 6f69025f-1424-5d5d-8f8f-b005b0e412e5
+		summarizeBy: none
+		sourceColumn: high
+
+	column dot_label = SWITCH ( dim_manager[spell], 3, "Hoddle", 8, "Mourinho (1)", 13, "Ancelotti", 24, "Potter", 27, "Pochettino", REPT ( UNICHAR ( 8203 ), dim_manager[spell] ) )
+		dataType: string
+		isHidden
+		lineageTag: f2846eb0-82b9-5bb7-bb5e-4975e9d8cd49
+		summarizeBy: none
+
+	partition dim_manager = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_manager.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"spell", Int64.Type}, {"label", type text}, {"manager", type text}, {"role", type text}, {"start_date", type date}, {"end_date", type date}, {"years", type text}, {"matches", Int64.Type}, {"enough", type logical}, {"typical_ppg", type number}, {"above_typical", type number}, {"low", type number}, {"high", type number}}, "en-US")
+				in
+				    Typed
+

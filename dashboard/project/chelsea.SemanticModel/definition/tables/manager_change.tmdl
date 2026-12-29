@@ -1,0 +1,96 @@
+table manager_change
+	lineageTag: 29222ea6-4d1c-5449-8535-b0403c3eb07e
+
+	column season
+		dataType: string
+		lineageTag: 7fb48a9b-3659-5b32-bcd2-20a7452e9d54
+		summarizeBy: none
+		sourceColumn: season
+
+	column spell_out
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 54a12631-f69b-55dd-b326-2e133c1c85a9
+		summarizeBy: none
+		sourceColumn: spell_out
+
+	column spell_in
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cc6550ce-080d-5cf8-8047-5b5bd59143b1
+		summarizeBy: none
+		sourceColumn: spell_in
+
+	column n_before
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c4a20f6-a2af-5ae0-a3c9-32d15d323dea
+		summarizeBy: none
+		sourceColumn: n_before
+
+	column n_after
+		dataType: int64
+		formatString: 0
+		lineageTag: efa0584d-fc37-5f26-b2bf-81404928f435
+		summarizeBy: none
+		sourceColumn: n_after
+
+	column ppg_before
+		dataType: double
+		formatString: 0.00
+		lineageTag: 06403ed0-c289-58b4-bec3-fee5d2d76f50
+		summarizeBy: none
+		sourceColumn: ppg_before
+
+	column ppg_after
+		dataType: double
+		formatString: 0.00
+		lineageTag: bbcaa24c-4918-5830-b7bc-834074751d59
+		summarizeBy: none
+		sourceColumn: ppg_after
+
+	column adj_before
+		dataType: double
+		formatString: 0.00
+		lineageTag: 5cb8772a-55db-5ed7-98d7-b045ee5c55b9
+		summarizeBy: none
+		sourceColumn: adj_before
+
+	column adj_after
+		dataType: double
+		formatString: 0.00
+		lineageTag: 971b4a02-f4b7-5b7a-928d-0ee089469eff
+		summarizeBy: none
+		sourceColumn: adj_after
+
+	column manager_out
+		dataType: string
+		lineageTag: 32163367-3185-5ac7-9b69-08690712afda
+		summarizeBy: none
+		sourceColumn: manager_out
+		sortByColumn: spell_out
+
+	column manager_in
+		dataType: string
+		lineageTag: 30fd1818-1a7f-5458-9a89-d7d3a01b0aa5
+		summarizeBy: none
+		sourceColumn: manager_in
+
+	column enough
+		dataType: boolean
+		lineageTag: 59e7bb34-b588-55bd-b814-c4fea9140c1a
+		summarizeBy: none
+		sourceColumn: enough
+
+	partition manager_change = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\manager_change.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"season", type text}, {"spell_out", Int64.Type}, {"spell_in", Int64.Type}, {"n_before", Int64.Type}, {"n_after", Int64.Type}, {"ppg_before", type number}, {"ppg_after", type number}, {"adj_before", type number}, {"adj_after", type number}, {"manager_out", type text}, {"manager_in", type text}, {"enough", type logical}}, "en-US")
+				in
+				    Typed
+

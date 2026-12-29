@@ -1,0 +1,5 @@
+expression DataFolder = "C:\PowerBI\chelsea\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 11cd6a0d-41a3-5f22-95f4-241d25e66ce5
+
+	annotation PBI_ResultType = Text
+

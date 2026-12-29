@@ -1,0 +1,23 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "help_seasons_open"
+    },
+    {
+      "name": "help_seasons_close"
+    },
+    {
+      "name": "help_managers_open"
+    },
+    {
+      "name": "help_managers_close"
+    },
+    {
+      "name": "help_changes_open"
+    },
+    {
+      "name": "help_changes_close"
+    }
+  ]
+}

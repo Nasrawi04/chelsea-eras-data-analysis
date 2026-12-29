@@ -1,0 +1,107 @@
+table dim_season
+	lineageTag: 12383a4d-2e60-53e7-8fb6-735c1800cc5d
+
+	column season_id
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 3c407bf3-dfc3-5cbb-a76c-f31c91178a8f
+		summarizeBy: none
+		sourceColumn: season_id
+
+	column season
+		dataType: string
+		lineageTag: f13b8165-ca07-5032-84e4-14345eb51f9b
+		summarizeBy: none
+		sourceColumn: season
+		sortByColumn: season_id
+
+	column season_end
+		dataType: int64
+		formatString: 0
+		lineageTag: dc3aab50-3194-5cb0-8465-cee296107ffb
+		summarizeBy: none
+		sourceColumn: season_end
+
+	column position
+		dataType: int64
+		formatString: 0
+		lineageTag: cad87e44-2ad7-5a84-b340-7aa98c598890
+		summarizeBy: none
+		sourceColumn: position
+
+	column pts
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ff73a78-bdad-55ec-94c9-f05a384714ca
+		summarizeBy: none
+		sourceColumn: pts
+
+	column won
+		dataType: int64
+		formatString: 0
+		lineageTag: 35f1706b-1cbe-58fc-9a9c-7613f10cbe53
+		summarizeBy: none
+		sourceColumn: won
+
+	column drawn
+		dataType: int64
+		formatString: 0
+		lineageTag: 793c4807-f4ef-5ce3-bc7d-4a15d1562740
+		summarizeBy: none
+		sourceColumn: drawn
+
+	column lost
+		dataType: int64
+		formatString: 0
+		lineageTag: f2e009d3-9ddd-55f9-8bb1-b06837bb88cb
+		summarizeBy: none
+		sourceColumn: lost
+
+	column gf
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e518f77-5880-531e-9bfa-b9867242231a
+		summarizeBy: none
+		sourceColumn: gf
+
+	column ga
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d3972e2-3106-5965-b7cb-97febc877ee7
+		summarizeBy: none
+		sourceColumn: ga
+
+	column gd
+		dataType: int64
+		formatString: 0
+		lineageTag: de32099d-11cb-5f51-b9e6-33e34bb7fba9
+		summarizeBy: none
+		sourceColumn: gd
+
+	column played
+		dataType: int64
+		formatString: 0
+		lineageTag: 853dcbc7-39ed-5e3e-8dd1-61c66087eb80
+		summarizeBy: none
+		sourceColumn: played
+
+	column typical_points
+		dataType: double
+		formatString: 0.00
+		lineageTag: 17eabc20-90a5-56e8-8780-0fd35aff1a91
+		summarizeBy: none
+		sourceColumn: typical_points
+
+	partition dim_season = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_season.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"season_id", Int64.Type}, {"season", type text}, {"position", Int64.Type}, {"pts", Int64.Type}, {"won", Int64.Type}, {"drawn", Int64.Type}, {"lost", Int64.Type}, {"gf", Int64.Type}, {"ga", Int64.Type}, {"gd", Int64.Type}, {"played", Int64.Type}, {"typical_points", type number}}, "en-US"),
+				    Ended = Table.AddColumn(Typed, "season_end", each [season_id] + 1, Int64.Type)
+				in
+				    Ended
+

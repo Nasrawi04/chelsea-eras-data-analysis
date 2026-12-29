@@ -1,0 +1,315 @@
+table _Measures
+	lineageTag: 6060dbe3-811e-5ae9-947c-6e351ebb93dc
+
+	/// Number of league matches.
+	measure Matches = COUNTROWS ( fact_matches )
+		formatString: #,0
+		displayFolder: Results
+		lineageTag: 9e8fc34d-dbfd-5920-8c89-425c0b1af65a
+
+	/// League points won in the matches shown: 3 for a win, 1 for a draw.
+	measure Points = SUM ( fact_matches[pts] )
+		formatString: #,0
+		displayFolder: Results
+		lineageTag: 098398ec-9075-590b-90ec-dd27013460fa
+
+	/// Average league points won per match.
+	measure 'Points per match' = DIVIDE ( [Points], [Matches] )
+		formatString: 0.00
+		displayFolder: Results
+		lineageTag: 2e5ae360-d8ff-572f-bb00-122c571d6b08
+
+	/// Points per match a typical Chelsea side would get on average from the same fixtures.
+	measure 'Typical points per match' = DIVIDE ( SUM ( fact_matches[typical_pts] ), [Matches] )
+		formatString: 0.00
+		displayFolder: Above typical
+		lineageTag: 76a879d8-389e-5588-a19c-32ca6f931dec
+
+	/// Points per match minus what a typical Chelsea side would get from the same fixtures.
+	measure 'Points above typical' = [Points per match] - [Typical points per match]
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Above typical
+		lineageTag: d68d3d44-8bf4-5a32-bc99-1af642a9cf7c
+
+	/// League matches won.
+	measure Wins = CALCULATE ( [Matches], fact_matches[result] = "Win" )
+		formatString: #,0
+		displayFolder: Results
+		lineageTag: 6a361070-1f90-5eb0-8466-8f5c4dd1ed51
+
+	/// Share of league matches won.
+	measure 'Win rate' = DIVIDE ( [Wins], [Matches] )
+		formatString: 0%
+		displayFolder: Results
+		lineageTag: a4c775e1-f749-581d-bb85-72ff7a83223a
+
+	/// Wins, showing 0 instead of a blank when there were matches but no wins.
+	measure 'Wins shown' = IF ( [Matches] > 0, [Wins] + 0 )
+		formatString: #,0
+		displayFolder: Results
+		lineageTag: bbc2f0e8-e3d5-502f-a813-6b1df7323993
+
+	/// Win rate, showing 0% instead of a blank when there were matches but no wins.
+	measure 'Win rate shown' = IF ( [Matches] > 0, [Win rate] + 0 )
+		formatString: 0%
+		displayFolder: Results
+		lineageTag: b3c63d7d-f6de-5009-aee4-9fec1f096655
+
+	/// Average goals scored per match.
+	measure 'Goals for per match' = DIVIDE ( SUM ( fact_matches[gf] ), [Matches] )
+		formatString: 0.00
+		displayFolder: Results
+		lineageTag: a6ccc633-90e3-5675-9db6-a15ba568dba2
+
+	/// Average goals let in per match.
+	measure 'Goals against per match' = DIVIDE ( SUM ( fact_matches[ga] ), [Matches] )
+		formatString: 0.00
+		displayFolder: Results
+		lineageTag: 5dba8ac0-0a73-5068-8fda-fec30eb6bc25
+
+	/// Share of matches in which Chelsea let in no goals.
+	measure 'Clean sheet rate' = DIVIDE ( CALCULATE ( [Matches], fact_matches[ga] = 0 ), [Matches] )
+		formatString: 0%
+		displayFolder: Results
+		lineageTag: c6fa3be4-9542-5cd4-b3b6-1f26fbd3502b
+
+	/// Final league points. Does not react to manager, venue or opponent filters.
+	measure 'Season points' = SUM ( dim_season[pts] )
+		formatString: #,0
+		displayFolder: Seasons
+		lineageTag: 26a832cc-86ed-5e60-be51-3bc1be9c185c
+
+	/// Final league position. Blank unless one season is chosen.
+	measure 'League position' = SELECTEDVALUE ( dim_season[position] )
+		formatString: #,0
+		displayFolder: Seasons
+		lineageTag: a1621afd-e76e-5afe-81ea-d5200ec903a1
+
+	/// Seasons in which Chelsea finished first.
+	measure Titles = CALCULATE ( COUNTROWS ( dim_season ), dim_season[position] = 1 )
+		formatString: #,0
+		displayFolder: Seasons
+		lineageTag: 13dd2f19-60dd-5f56-ab17-05ae59f9d79a
+
+	/// Most points in one season.
+	measure 'Best season points' = MAX ( dim_season[pts] )
+		formatString: #,0
+		displayFolder: Seasons
+		lineageTag: 86f69628-8526-5b36-bc8d-211838ddaed7
+
+	/// League goals scored in the season.
+	measure 'Season goals for' = SUM ( dim_season[gf] )
+		formatString: #,0
+		displayFolder: Seasons
+		lineageTag: b7a1dd01-4ba1-58b4-9ddb-00a1aac6f692
+
+	/// League goals let in during the season.
+	measure 'Season goals against' = SUM ( dim_season[ga] )
+		formatString: #,0
+		displayFolder: Seasons
+		lineageTag: 7fa4ceca-5573-5b2c-886b-fcf8b64ba4d4
+
+	/// Lower end of the likely range for one whole spell. Blank for short spells.
+	measure 'Range low' = SELECTEDVALUE ( dim_manager[low] )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Above typical
+		lineageTag: 781bff9f-9c22-523f-bc14-bf8cca75a35f
+
+	/// Upper end of the likely range for one whole spell. Blank for short spells.
+	measure 'Range high' = SELECTEDVALUE ( dim_manager[high] )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Above typical
+		lineageTag: a50dd706-d0c6-502d-b73f-189832e13250
+
+	/// Average points above typical over the 10 matches ending with this one.
+	measure 'Rolling 10 above typical' =
+			VAR n = MAX ( fact_matches[match_id] )
+			VAR w = FILTER ( ALL ( fact_matches ), fact_matches[match_id] > n - 10 && fact_matches[match_id] <= n )
+			RETURN IF ( n >= 10, DIVIDE ( SUMX ( w, fact_matches[pts] - fact_matches[typical_pts] ), 10 ) )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Above typical
+		lineageTag: 4bcaa40e-2126-5dea-b31f-72512efd8951
+
+	/// Points built up so far in one season.
+	measure 'Running points' =
+			VAR n = MAX ( fact_matches[match_no] )
+			RETURN CALCULATE ( [Points], fact_matches[match_no] <= n )
+		formatString: #,0
+		displayFolder: Seasons
+		lineageTag: 6f3a31ce-2795-5190-8603-700ebf237f34
+
+	/// Points a typical Chelsea side would have built up by the same match in one season.
+	measure 'Running typical points' =
+			VAR n = MAX ( fact_matches[match_no] )
+			RETURN CALCULATE ( SUM ( fact_matches[typical_pts] ), fact_matches[match_no] <= n )
+		formatString: 0.0
+		displayFolder: Seasons
+		lineageTag: 7704b5fe-2209-5ec0-b1d3-1fcb27572ddc
+
+	/// Runs of 10 league matches at least 0.4 points a match below typical.
+	measure 'Bad runs' = COUNTROWS ( bad_runs )
+		formatString: #,0
+		displayFolder: Manager changes
+		lineageTag: e10be1b5-ca4e-57ea-bab0-a42cb093ba32
+
+	/// Average points above typical in the 10 matches of the bad run.
+	measure 'Level before' = AVERAGE ( bad_runs[adj_before] )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Manager changes
+		lineageTag: 9ada3097-a592-5945-8399-9c4892b2026b
+
+	/// Average points above typical in the 10 matches after the bad run.
+	measure 'Level after' = AVERAGE ( bad_runs[adj_after] )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Manager changes
+		lineageTag: 9dbcbbf8-0ca6-5a99-a1ed-f64a5bc949a9
+
+	/// Points above typical for one line of the before-and-after chart.
+	measure 'Slope level' = AVERAGE ( slope_lines[level] )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Manager changes
+		lineageTag: 933a44e1-de0e-5eb1-8adf-87d911349abf
+
+	/// Points above typical in up to Bad run one change of manager.
+	measure 'Change before' = SELECTEDVALUE ( manager_change[adj_before] )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Manager changes
+		lineageTag: b46da48e-b404-5ce1-8666-431f3f0572cf
+
+	/// Points above typical in up to 10 matches after one change of manager.
+	measure 'Change after' = SELECTEDVALUE ( manager_change[adj_after] )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Manager changes
+		lineageTag: 34a7fca8-d6d4-5d79-bc40-8dbf82578082
+
+	/// One sentence under the Seasons title, listing the title seasons.
+	measure 'Seasons story' =
+			VAR t = FILTER ( ALL ( dim_season ), dim_season[position] = 1 )
+			VAR z = MAXX ( t, dim_season[season_id] )
+			RETURN "Chelsea won the league in " & CONCATENATEX ( FILTER ( t, dim_season[season_id] < z ), dim_season[season], ", ", dim_season[season_id] ) & " and " & MAXX ( FILTER ( t, dim_season[season_id] = z ), dim_season[season] ) & "."
+		displayFolder: Titles
+		lineageTag: e5f9756c-73d4-5785-b648-a214d24afdb7
+
+	/// Which season had the most points.
+	measure 'Best season text' = "Points in " & CONCATENATEX ( TOPN ( 1, dim_season, dim_season[pts], DESC ), dim_season[season], ", " )
+		displayFolder: Titles
+		lineageTag: ec38616d-a427-5bcc-9a8c-cf18d8039cd2
+
+	/// The lowest league position, written out.
+	measure 'Lowest finish' =
+			VAR p = MAX ( dim_season[position] )
+			RETURN p & SWITCH ( TRUE (), p = 1, "st", p = 2, "nd", p = 3, "rd", "th" )
+		displayFolder: Titles
+		lineageTag: 14756ba6-1caf-517f-857a-25908bfc0767
+
+	/// Which season had the lowest finish.
+	measure 'Lowest finish text' = "League position in " & CONCATENATEX ( TOPN ( 1, dim_season, dim_season[position], DESC ), dim_season[season], ", " )
+		displayFolder: Titles
+		lineageTag: 4092578b-c67c-50e5-8090-92ecff6c61f7
+
+	/// One sentence under the Managers title.
+	measure 'Managers story' =
+			VAR t = TOPN ( 1, FILTER ( ALL ( dim_manager ), dim_manager[enough] ), dim_manager[above_typical], DESC )
+			RETURN "Chelsea won " & FORMAT ( MAXX ( t, dim_manager[above_typical] ), "0.00" ) & " points a match more than a typical Chelsea side in " & MAXX ( t, dim_manager[years] ) & ", the most of " & COUNTROWS ( FILTER ( ALL ( dim_manager ), dim_manager[enough] ) ) & " spells."
+		displayFolder: Titles
+		lineageTag: d479ba1d-5582-5095-b31d-fe336c3cbd1a
+
+	/// One sentence under the Changes title.
+	measure 'Changes story' = "In the matches that followed, both groups were still a little below typical: " & FORMAT ( CALCULATE ( [Level after], bad_runs[what_happened] = "Changed manager" ), "+0.00;-0.00;0.00" ) & " with a change, " & FORMAT ( CALCULATE ( [Level after], bad_runs[what_happened] = "Kept manager" ), "+0.00;-0.00;0.00" ) & " without."
+		displayFolder: Titles
+		lineageTag: dedc988f-8040-5ca7-90e6-12d190685a08
+
+	/// Average level before and after, written out.
+	measure 'Before to after text' = FORMAT ( [Level before], "+0.00;-0.00;0.00" ) & " before, " & FORMAT ( [Level after], "+0.00;-0.00;0.00" ) & " after"
+		displayFolder: Titles
+		lineageTag: 76df6dac-8942-5baf-b451-e4afe98c7eec
+
+	/// Season page title that follows the chosen season.
+	measure 'Season title' =
+			VAR p = [League position]
+			RETURN IF ( ISBLANK ( p ), "Right-click a season and choose Drill through", SELECTEDVALUE ( dim_season[season] ) & ": " & IF ( p = 1, "champions", "finished " & p & SWITCH ( TRUE (), p = 1, "st", p = 2, "nd", p = 3, "rd", "th" ) ) & " with " & [Season points] & " points" )
+		displayFolder: Titles
+		lineageTag: b21e8eab-2049-57f6-b45d-596b42e91d4f
+
+	/// Wins, draws, losses and points against typical for the chosen season.
+	measure 'Season story' =
+			VAR d = ROUND ( [Season points] - SUM ( dim_season[typical_points] ), 0 )
+			RETURN IF ( HASONEVALUE ( dim_season[season] ), "Won " & SUM ( dim_season[won] ) & ", drew " & SUM ( dim_season[drawn] ) & ", lost " & SUM ( dim_season[lost] ) & ". That is about " & ABS ( d ) & " points " & IF ( d >= 0, "more", "fewer" ) & " than a typical Chelsea side would get." )
+		displayFolder: Titles
+		lineageTag: 072d0461-b789-5c96-bb68-378029b13a12
+
+	/// League position written out.
+	measure 'Position text' =
+			VAR p = [League position]
+			RETURN IF ( NOT ISBLANK ( p ), p & SWITCH ( TRUE (), p = 1, "st", p = 2, "nd", p = 3, "rd", "th" ) )
+		displayFolder: Titles
+		lineageTag: 83b0725c-86a6-506f-9196-8c9b469abe91
+
+	/// Spell name for the hover card.
+	measure 'Tip name' = SELECTEDVALUE ( dim_manager[label] )
+		displayFolder: Titles
+		lineageTag: b9f3e0bf-a8f3-5c89-adcc-b1915da9a619
+
+	/// Years and role for the hover card.
+	measure 'Tip years' = SELECTEDVALUE ( dim_manager[years] ) & ", " & LOWER ( SELECTEDVALUE ( dim_manager[role] ) )
+		displayFolder: Titles
+		lineageTag: 3dc9c8d0-0940-5726-b8f7-fa58e697aa07
+
+	/// Matches in the whole spell, for the hover card.
+	measure 'Tip matches' = FORMAT ( SELECTEDVALUE ( dim_manager[matches] ), "0" )
+		displayFolder: Titles
+		lineageTag: 77c1c563-9fef-543a-9752-dbe592ae41f9
+
+	/// Win rate over the whole spell, for the hover card.
+	measure 'Tip win rate' = FORMAT ( CALCULATE ( [Win rate], REMOVEFILTERS ( fact_matches ) , VALUES ( dim_manager[spell] ) ), "0%" )
+		displayFolder: Titles
+		lineageTag: 39af4411-feff-5fda-932f-755afb26cd86
+
+	/// Points per match over the whole spell, for the hover card.
+	measure 'Tip points per match' = FORMAT ( CALCULATE ( [Points per match], REMOVEFILTERS ( fact_matches ), VALUES ( dim_manager[spell] ) ), "0.00" )
+		displayFolder: Titles
+		lineageTag: 24fcdda2-3d7d-571d-9cc1-d6656b5e9034
+
+	/// Points above typical over the whole spell, for the hover card.
+	measure 'Tip above typical' = FORMAT ( SELECTEDVALUE ( dim_manager[above_typical] ), "+0.00;-0.00;0.00" )
+		displayFolder: Titles
+		lineageTag: 15bbb972-e91a-5f62-9f1a-a6c3609a7bb5
+
+	/// Likely range for the whole spell, for the hover card.
+	measure 'Tip range' = IF ( ISBLANK ( [Range low] ), "Too few matches", FORMAT ( [Range low], "+0.00;-0.00;0.00" ) & " to " & FORMAT ( [Range high], "+0.00;-0.00;0.00" ) )
+		displayFolder: Titles
+		lineageTag: 8c4f26a5-466a-521b-bb35-c2e99f259fc6
+
+	/// Blue above typical, gold below.
+	measure 'Above typical colour' =
+			VAR v = [Points above typical]
+			RETURN IF ( NOT ISBLANK ( [Matches] ), IF ( v >= 0, "#5B9BFF", "#F2C14E" ) )
+		displayFolder: Colours
+		lineageTag: a73b17d2-69ee-5316-98f0-eb1f2309038f
+
+	/// Blue for title seasons, grey-blue for the rest.
+	measure 'Season colour' = IF ( [League position] = 1, "#5B9BFF", "#6F83A8" )
+		displayFolder: Colours
+		lineageTag: 610e9754-e212-58a9-9a1f-ae953882d0d7
+
+	/// Blue above typical, gold below.
+	measure 'Change before colour' = IF ( [Change before] >= 0, "#5B9BFF", "#F2C14E" )
+		displayFolder: Colours
+		lineageTag: 370746d6-16ac-5e19-ae86-34854d222281
+
+	/// Blue above typical, gold below.
+	measure 'Change after colour' = IF ( [Change after] >= 0, "#5B9BFF", "#F2C14E" )
+		displayFolder: Colours
+		lineageTag: d38c19d1-d46c-5c7a-9ee4-41adc588a5bb
+
+	column placeholder
+		dataType: string
+		isHidden
+		lineageTag: 2c4c0cdf-a280-5912-ba5e-87d62897367f
+		summarizeBy: none
+		sourceColumn: placeholder
+
+	partition _Measures = m
+		mode: import
+		source = #table(type table [placeholder = text], {})
+

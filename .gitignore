@@ -1,0 +1,11 @@
+data/raw/
+.venv/
+.DS_Store
+dashboard/*.zip
+dashboard/*.pbix
+**/.pbi/
+dashboard/chelsea/
+dashboard/START-HERE.md
+dashboard/dubai-look.png
+dashboard/build-notes.md
+data/private/
