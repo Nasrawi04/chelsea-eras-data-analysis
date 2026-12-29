@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Mohammad Rahimi">
+
+<title>What went wrong in 2015/16?</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+
+
+<link rel="stylesheet" href="report.css">
+</head>
+
+<body>
+
+
+<header id="title-block-header">
+<h1 class="title">What went wrong in 2015/16?</h1>
+<p class="subtitle">Chelsea went from champions to 10th. This looks at every shot of that season.</p>
+<p class="author">Mohammad Rahimi</p>
+
+</header>
+
+
+<p><a href="../index.html">Back to Chelsea Eras</a></p>
+<p><strong>Short answer</strong></p>
+<ul>
+<li><strong>The chances were even, the goals weren’t.</strong> In Mourinho’s 16 matches, Chelsea’s shots were worth 19.7 goals and so were their opponents’. Chelsea scored 15 from them and let in 26.</li>
+<li><strong>Bad luck explains part of it, not all.</strong> Chances like those bring about 22 points on average. Chelsea got 15.</li>
+<li><strong>They weren’t a hidden title side.</strong> Over the season Chelsea were 7th for the balance of chances, well behind the six clubs above them.</li>
+</ul>
+<h2 id="every-shot-under-mourinho">Every shot under Mourinho</h2>
+<p>Bigger circles were better chances. Coloured circles were goals.</p>
+<div class="pair">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img src="../img/shots-for.png" alt="Map of Chelsea's shots in Mourinho's 16 league matches of 2015/16, goals in blue"></p>
+<figcaption>Chelsea’s shots: 229, with 15 goals</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img src="../img/shots-against.png" alt="Map of shots against Chelsea in the same matches, goals in gold"></p>
+<figcaption>Their opponents’ shots: 196, with 26 goals</figcaption>
+</figure>
+</div>
+</div>
+<h2 id="goals-against-what-was-expected">Goals against what was expected</h2>
+<p>Expected goals add up the chance of every shot going in. A shot with a one in ten chance counts as 0.1.</p>
+<p><img src="../img/goals-expected.png" alt="Expected and real goals, scored and let in, under Mourinho and Hiddink"></p>
+<p>Under Hiddink it swung the other way: more goals than the chances suggest, and fewer let in.</p>
+<p>I also replayed each match 10,000 times, letting every shot go in or miss by its own chance.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Manager</th>
+<th>Real points</th>
+<th>Average in the replays</th>
+<th>Middle 95% of replays</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mourinho, 16 matches</td>
+<td>15</td>
+<td>21.6</td>
+<td>13 to 31</td>
+</tr>
+<tr class="even">
+<td>Hiddink, 21 matches</td>
+<td>32</td>
+<td>31.5</td>
+<td>21 to 42</td>
+</tr>
+</tbody>
+</table>
+<p>Only 9% of the replays gave Mourinho’s Chelsea 15 points or fewer. That is unlucky, but it does happen. Steve Holland’s one match in between is left out.</p>
+<h2 id="against-the-rest-of-the-league">Against the rest of the league</h2>
+<p><img src="../img/league.png" alt="Every club's balance of chances against its points in 2015/16"></p>
+<p>Leicester took more points than any club with a similar balance of chances. Chelsea took fewer than Manchester United and West Ham, whose chances were about as good.</p>
+<h2 id="is-the-model-any-good">Is the model any good?</h2>
+<p>It is a logistic regression. It uses distance, how much of the goal the shooter could see, header or foot, defenders in the way, pressure, a first-time finish and how far the keeper was from the middle of the goal. Every shot was scored by a version of the model that had never seen that match. Penalties are left out of this test.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the R code</summary>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>full <span class="ot">&lt;-</span> goal <span class="sc">~</span> <span class="fu">log</span>(distance) <span class="sc">+</span> angle <span class="sc">+</span> kind <span class="sc">+</span> in_way <span class="sc">+</span> pressure <span class="sc">+</span> first_time <span class="sc">+</span> keeper_away <span class="sc">+</span> <span class="fu">log</span>(distance)<span class="sc">:</span>kind</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>tested <span class="ot">&lt;-</span> <span class="fu">map_dfr</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, \(k) {</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  train <span class="ot">&lt;-</span> open_play <span class="sc">|&gt;</span> <span class="fu">filter</span>(fold <span class="sc">!=</span> k)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  test  <span class="ot">&lt;-</span> open_play <span class="sc">|&gt;</span> <span class="fu">filter</span>(fold <span class="sc">==</span> k)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  test <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">p_full =</span> <span class="fu">predict</span>(<span class="fu">glm</span>(full, binomial, train), test, <span class="at">type =</span> <span class="st">"response"</span>))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div>
+</details>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 32%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model</th>
+<th style="text-align: right;">Log loss (lower is better)</th>
+<th style="text-align: right;">Brier score (lower is better)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Same chance for every shot</td>
+<td style="text-align: right;">0.310</td>
+<td style="text-align: right;">0.0845</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Distance and angle</td>
+<td style="text-align: right;">0.279</td>
+<td style="text-align: right;">0.0783</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">My full model</td>
+<td style="text-align: right;">0.266</td>
+<td style="text-align: right;">0.0749</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">StatsBomb’s own model</td>
+<td style="text-align: right;">0.253</td>
+<td style="text-align: right;">0.0705</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>StatsBomb’s own model is better than mine, as it should be: it was built by specialists. The same model written in Python gave almost identical chances for every shot.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img src="../img/calibration.png" alt="The model's chances against how often shots went in, in ten groups"></p>
+<figcaption>When the model said 10%, about 10% went in</figcaption>
+</figure>
+</div>
+<h2 id="who-played-like-chelseas-players">Who played like Chelsea’s players?</h2>
+<p>I took 300 outfield players with at least 900 league minutes and compared 20 things they did per 90 minutes. PCA squeezed those into 6 numbers that keep 83% of the differences.</p>
+<p><img src="../img/players.png" alt="Map of players by style, with Chelsea's players named"></p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 29%">
+<col style="width: 26%">
+<col style="width: 27%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Player</th>
+<th style="text-align: left;">Closest</th>
+<th style="text-align: left;">Second</th>
+<th style="text-align: left;">Third</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Baba Rahman</td>
+<td style="text-align: left;">Vurnon Anita (Newcastle)</td>
+<td style="text-align: left;">Gary O’Neil (Norwich)</td>
+<td style="text-align: left;">Jack Colback (Newcastle)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Branislav Ivanović</td>
+<td style="text-align: left;">James Tomkins (West Ham)</td>
+<td style="text-align: left;">Eric Dier (Tottenham)</td>
+<td style="text-align: left;">Martin Kelly (Crystal Palace)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cesc Fàbregas</td>
+<td style="text-align: left;">Jordan Henderson (Liverpool)</td>
+<td style="text-align: left;">Santi Cazorla (Arsenal)</td>
+<td style="text-align: left;">James Milner (Liverpool)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">César Azpilicueta</td>
+<td style="text-align: left;">Ben Watson (Watford)</td>
+<td style="text-align: left;">Vurnon Anita (Newcastle)</td>
+<td style="text-align: left;">Gareth Barry (Everton)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Diego Costa</td>
+<td style="text-align: left;">Odion Ighalo (Watford)</td>
+<td style="text-align: left;">Harry Kane (Tottenham)</td>
+<td style="text-align: left;">Daniel Sturridge (Liverpool)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Eden Hazard</td>
+<td style="text-align: left;">Ross Barkley (Everton)</td>
+<td style="text-align: left;">Jordon Ibe (Liverpool)</td>
+<td style="text-align: left;">Willian (Chelsea)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Gary Cahill</td>
+<td style="text-align: left;">Micah Richards (Aston Villa)</td>
+<td style="text-align: left;">Kurt Zouma (Chelsea)</td>
+<td style="text-align: left;">Wes Morgan (Leicester)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">John Obi Mikel</td>
+<td style="text-align: left;">Morgan Schneiderlin (Man United)</td>
+<td style="text-align: left;">Glenn Whelan (Stoke)</td>
+<td style="text-align: left;">Leon Britton (Swansea)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">John Terry</td>
+<td style="text-align: left;">Eliaquim Mangala (Man City)</td>
+<td style="text-align: left;">Kurt Zouma (Chelsea)</td>
+<td style="text-align: left;">Tommy Elphick (Bournemouth)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Kurt Zouma</td>
+<td style="text-align: left;">Sébastien Bassong (Norwich)</td>
+<td style="text-align: left;">John O’Shea (Sunderland)</td>
+<td style="text-align: left;">Joleon Lescott (Aston Villa)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Nemanja Matić</td>
+<td style="text-align: left;">Emre Can (Liverpool)</td>
+<td style="text-align: left;">Victor Wanyama (Southampton)</td>
+<td style="text-align: left;">Fernandinho (Man City)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Oscar</td>
+<td style="text-align: left;">Jason Puncheon (Crystal Palace)</td>
+<td style="text-align: left;">Wes Hoolahan (Norwich)</td>
+<td style="text-align: left;">Adam Lallana (Liverpool)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pedro</td>
+<td style="text-align: left;">Sadio Mané (Southampton)</td>
+<td style="text-align: left;">Raheem Sterling (Man City)</td>
+<td style="text-align: left;">Oscar (Chelsea)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Willian</td>
+<td style="text-align: left;">Jesús Navas (Man City)</td>
+<td style="text-align: left;">Eden Hazard (Chelsea)</td>
+<td style="text-align: left;">Ross Barkley (Everton)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Does it work?</strong> The closest player has the same role 82% of the time. Picking at random would manage 21%. The method never sees a player’s position.</p>
+<p>I also tried k-means, which sorts players into groups. The clearest split was just two groups, mostly attackers and everyone else, and even that was a soft split (silhouette 0.32, where 1 is perfect).</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>One season only, so this can’t say whether Chelsea’s chances got worse than the year before.</li>
+<li>The replays treat each shot as separate and leave out own goals.</li>
+<li>Similar numbers don’t mean equal quality. They show style, and a player’s team shapes them too.</li>
+<li>Expected goals ignore how good the shooter and the keeper are.</li>
+</ul>
+<div class="credit">
+<p>Data: StatsBomb</p>
+<p><img src="../img/statsbomb-logo.png" alt="StatsBomb"></p>
+</div>
+<p>The findings are mine, not StatsBomb’s. This is an independent, non-commercial student project, not connected to Chelsea FC or the Premier League.</p>
+
+
+
+
+
+</body></html>
